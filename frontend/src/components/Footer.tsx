@@ -6,7 +6,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-slate-900 text-white mt-auto">
+    <footer className="bg-[#0b0b0c] text-slate-100 mt-auto border-t border-white/10">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
@@ -17,7 +17,7 @@ const Footer = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center space-x-2 mb-4">
-              <div className="p-2 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl">
+              <div className="p-2 bg-gradient-to-br from-brand-gold to-brand-goldLight rounded-xl shadow-premium">
                 <Hammer className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold">Bennu Construction</span>
@@ -37,27 +37,27 @@ const Footer = () => {
             <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-slate-400 text-sm">
               <li>
-                <Link to="/" className="hover:text-white transition-colors">
+                <Link to="/" className="hover:text-brand-gold transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">
+                <Link to="/about" className="hover:text-brand-gold transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-white transition-colors">
+                <Link to="/services" className="hover:text-brand-gold transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/projects" className="hover:text-white transition-colors">
+                <Link to="/projects" className="hover:text-brand-gold transition-colors">
                   Projects
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
+                <Link to="/contact" className="hover:text-brand-gold transition-colors">
                   Contact
                 </Link>
               </li>
@@ -91,22 +91,22 @@ const Footer = () => {
             <h3 className="font-semibold mb-4">Contact Info</h3>
             <ul className="space-y-3 text-slate-400 text-sm">
               <li className="flex items-center space-x-2">
-                <MapPin className="w-4 h-4 text-blue-400" />
+                <MapPin className="w-4 h-4 text-brand-gold" />
                 <span>123 Construction St, Building City</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-blue-400" />
+                <Phone className="w-4 h-4 text-brand-gold" />
                 <span>+1 (555) 123-4567</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-blue-400" />
+                <Mail className="w-4 h-4 text-brand-gold" />
                 <span>info@bennuconstruction.com</span>
               </li>
             </ul>
           </motion.div>
         </div>
 
-        <div className="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400 text-sm">
+        <div className="border-t border-white/10 mt-8 pt-8 text-center text-slate-400 text-sm">
           <p>&copy; {currentYear} Bennu Construction. All rights reserved.</p>
         </div>
       </div>
@@ -115,4 +115,5 @@ const Footer = () => {
 }
 
 export default Footer
+
 

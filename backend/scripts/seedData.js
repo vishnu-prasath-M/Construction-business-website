@@ -62,37 +62,55 @@ const seedData = async () => {
       {
         title: 'Modern Office Complex',
         description: 'A state-of-the-art office building with sustainable design',
-        imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800',
+        images: [
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200',
+          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200'
+        ],
         category: 'Commercial'
       },
       {
         title: 'Luxury Residential Villa',
         description: 'Elegant villa with modern amenities and premium finishes',
-        imageUrl: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800',
+        images: [
+          'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200',
+          'https://images.unsplash.com/photo-1600585154154-1e206fc80d83?w=1200'
+        ],
         category: 'Residential'
       },
       {
         title: 'Shopping Mall Renovation',
         description: 'Complete renovation of a major shopping center',
-        imageUrl: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800',
+        images: [
+          'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200',
+          'https://images.unsplash.com/photo-1456086272160-b28b0645b729?w=1200'
+        ],
         category: 'Commercial'
       },
       {
         title: 'Eco-Friendly Housing Project',
         description: 'Sustainable housing development with green technology',
-        imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
+        images: [
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200',
+          'https://images.unsplash.com/photo-1565182999561-18d7f0b62a5a?w=1200'
+        ],
         category: 'Residential'
       },
       {
         title: 'Industrial Warehouse',
         description: 'Large-scale warehouse facility with modern logistics',
-        imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800',
+        images: [
+          'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200',
+          'https://images.unsplash.com/photo-1541976844346-f18aeac57bbe?w=1200'
+        ],
         category: 'Industrial'
       },
       {
         title: 'Hospital Extension',
         description: 'Medical facility expansion with advanced infrastructure',
-        imageUrl: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800',
+        images: [
+          'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200',
+          'https://images.unsplash.com/photo-1576765608610-c5f3e9f79d5f?w=1200'
+        ],
         category: 'Healthcare'
       }
     ]);
@@ -136,4 +154,5 @@ const seedData = async () => {
 };
 
 seedData();
+
 

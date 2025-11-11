@@ -1,6 +1,9 @@
 import axios from 'axios'
+import toast from 'react-hot-toast'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+// Use same-origin proxy by default to ensure httpOnly cookies work in dev/prod
+// Vite proxy maps /api -> backend; you can override with VITE_API_URL if needed
+const API_URL = import.meta.env.VITE_API_URL || '/api'
 
 const api = axios.create({
   baseURL: API_URL,
@@ -9,6 +12,41 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+// Global response interceptor for errors (debounced)
+let lastToastAt = 0
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const url: string | undefined = error?.config?.url
+    const status = error?.response?.status
+
+    // Suppress frequent toasts within 1.5s window
+    const now = Date.now()
+    const shouldToast = now - lastToastAt > 1500
+
+    // Skip auth status checks to avoid noisy toasts on 401
+    const isAuthMe = url?.includes('/auth/me')
+
+    let message = error.response?.data?.message as string | undefined
+    if (!message) {
+      if (!error.response) {
+        message = navigator.onLine ? 'Request failed, please retry' : 'You appear to be offline'
+      } else if (status >= 500) {
+        message = 'Server error, please try again later'
+      } else {
+        message = 'Unexpected error'
+      }
+    }
+
+    if (!isAuthMe && shouldToast) {
+      toast.error(`❌ ${message}`)
+      lastToastAt = now
+    }
+    // Bubble up the error to caller
+    return Promise.reject(error)
+  }
+)
 
 // Auth API
 export const authAPI = {
@@ -54,6 +92,10 @@ export const servicesAPI = {
 export const projectsAPI = {
   getAll: async () => {
     const response = await api.get('/projects')
+    return response.data
+  },
+  getBySlug: async (slug: string) => {
+    const response = await api.get(`/projects/slug/${slug}`)
     return response.data
   },
   getById: async (id: string) => {
@@ -123,4 +165,5 @@ export const inquiriesAPI = {
 }
 
 export default api
+
 

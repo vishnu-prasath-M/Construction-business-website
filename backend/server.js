@@ -9,8 +9,14 @@ import projectRoutes from './routes/projects.js';
 import teamRoutes from './routes/team.js';
 import inquiryRoutes from './routes/inquiries.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import User from './models/User.js';
 
 dotenv.config();
+
+// Handle uncaught exceptions early
+process.on('uncaughtException', (err) => {
+  console.error('❌ Uncaught Exception:', err);
+});
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -40,8 +46,18 @@ app.use(errorHandler);
 
 // Connect to MongoDB
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/construction')
-  .then(() => {
+  .then(async () => {
     console.log('✅ Connected to MongoDB');
+    // Seed default admin if none exists
+    const adminExists = await User.findOne({ $or: [{ username: 'admin' }, { email: 'admin' }] });
+    if (!adminExists) {
+      try {
+        await User.create({ username: 'admin', email: 'admin', role: 'admin', password: 'admin123' });
+        console.log('🔑 Seeded default admin: username="admin" email="admin" password="admin123"');
+      } catch (e) {
+        console.error('Failed to seed admin user:', e);
+      }
+    }
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
     });
@@ -50,4 +66,10 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/construct
     console.error('❌ MongoDB connection error:', error);
     process.exit(1);
   });
+
+// Handle unhandled promise rejections
+process.on('unhandledRejection', (reason) => {
+  console.error('❌ Unhandled Rejection:', reason);
+});
+
 

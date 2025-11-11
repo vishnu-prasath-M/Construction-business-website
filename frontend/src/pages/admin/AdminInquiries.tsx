@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Mail, Trash2, CheckCircle, Clock } from 'lucide-react'
 import { inquiriesAPI } from '../../utils/api'
+import toast from 'react-hot-toast'
 
 interface Inquiry {
   _id: string
@@ -37,10 +38,11 @@ const AdminInquiries = () => {
   const handleStatusChange = async (id: string, status: string) => {
     try {
       await inquiriesAPI.update(id, { status })
+      toast.success('✅ Inquiry status updated')
       fetchInquiries()
     } catch (error) {
       console.error('Error updating inquiry:', error)
-      alert('Failed to update inquiry status')
+      toast.error('❌ Failed to update inquiry status')
     }
   }
 
@@ -48,10 +50,11 @@ const AdminInquiries = () => {
     if (!confirm('Are you sure you want to delete this inquiry?')) return
     try {
       await inquiriesAPI.delete(id)
+      toast.success('✅ Inquiry deleted')
       fetchInquiries()
     } catch (error) {
       console.error('Error deleting inquiry:', error)
-      alert('Failed to delete inquiry')
+      toast.error('❌ Failed to delete inquiry')
     }
   }
 
@@ -86,7 +89,11 @@ const AdminInquiries = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 pt-20">
+    <div className="min-h-screen pt-20 relative bg-[#0a0a0b] text-slate-100">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.08),_transparent_60%)]" />
+        <div className="absolute -top-32 -right-16 w-[420px] h-[420px] rounded-full blur-3xl opacity-25 bg-gradient-to-br from-brand-gold/40 to-brand-goldLight/20" />
+      </div>
       <div className="container mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-4">
@@ -101,7 +108,7 @@ const AdminInquiries = () => {
                 <Mail className="w-8 h-8" />
                 <span>Manage Inquiries</span>
               </h1>
-              <p className="text-slate-600">View and manage contact form submissions</p>
+              <p className="text-slate-300">View and manage contact form submissions</p>
             </div>
           </div>
         </div>
@@ -128,9 +135,9 @@ const AdminInquiries = () => {
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
         ) : filteredInquiries.length === 0 ? (
-          <div className="text-center py-20 glass rounded-2xl">
+          <div className="text-center py-20 glass-dark rounded-2xl border border-white/10">
             <Mail className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-            <p className="text-xl text-slate-600">No inquiries found</p>
+            <p className="text-xl text-slate-300">No inquiries found</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -140,7 +147,7 @@ const AdminInquiries = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.05 }}
-                className="glass rounded-2xl p-6 hover:shadow-xl transition-all duration-300"
+                className="glass-dark rounded-2xl p-6 hover:shadow-premium transition-all duration-300 border border-white/10"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -151,7 +158,7 @@ const AdminInquiries = () => {
                         <span>{inquiry.status.charAt(0).toUpperCase() + inquiry.status.slice(1)}</span>
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-4 text-slate-600 text-sm">
+                    <div className="flex flex-wrap gap-4 text-slate-300 text-sm">
                       <a href={`mailto:${inquiry.email}`} className="hover:text-blue-600 transition-colors">
                         {inquiry.email}
                       </a>
@@ -163,12 +170,12 @@ const AdminInquiries = () => {
                   </div>
                   <button
                     onClick={() => handleDelete(inquiry._id)}
-                    className="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-colors"
+                    className="p-2 text-red-400 hover:bg-red-500/10 rounded-xl transition-colors"
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
                 </div>
-                <p className="text-slate-700 mb-4 whitespace-pre-wrap">{inquiry.message}</p>
+                <p className="text-slate-200 mb-4 whitespace-pre-wrap">{inquiry.message}</p>
                 <div className="flex flex-wrap gap-2">
                   {(['new', 'contacted', 'resolved'] as const).map((status) => (
                     <button
@@ -176,8 +183,8 @@ const AdminInquiries = () => {
                       onClick={() => handleStatusChange(inquiry._id, status)}
                       className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
                         inquiry.status === status
-                          ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
-                          : 'glass hover:shadow-lg'
+                          ? 'bg-gradient-to-r from-brand-gold to-brand-goldLight text-black'
+                          : 'glass-dark border border-white/10 hover:shadow-premium'
                       }`}
                     >
                       Mark as {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -194,4 +201,5 @@ const AdminInquiries = () => {
 }
 
 export default AdminInquiries
+
 

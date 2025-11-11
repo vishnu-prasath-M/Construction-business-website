@@ -8,10 +8,21 @@ const userSchema = new mongoose.Schema({
     unique: true,
     trim: true
   },
+  email: {
+    type: String,
+    unique: true,
+    sparse: true,
+    trim: true,
+  },
   password: {
     type: String,
     required: true,
     minlength: 6
+  },
+  role: {
+    type: String,
+    enum: ['admin', 'editor', 'viewer'],
+    default: 'admin'
   }
 }, {
   timestamps: true
@@ -28,4 +39,5 @@ userSchema.methods.matchPassword = async function(enteredPassword) {
 };
 
 export default mongoose.model('User', userSchema);
+
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Plus, Edit, Trash2, ArrowLeft, Users } from 'lucide-react'
 import { teamAPI } from '../../utils/api'
+import toast from 'react-hot-toast'
 
 interface TeamMember {
   _id: string
@@ -44,8 +45,10 @@ const AdminTeam = () => {
     try {
       if (editingMember) {
         await teamAPI.update(editingMember._id, formData)
+        toast.success('✅ Team member updated successfully')
       } else {
         await teamAPI.create(formData)
+        toast.success('✅ Team member added successfully')
       }
       setShowModal(false)
       setEditingMember(null)
@@ -53,7 +56,7 @@ const AdminTeam = () => {
       fetchTeam()
     } catch (error) {
       console.error('Error saving team member:', error)
-      alert('Failed to save team member')
+      toast.error('❌ Failed to save team member')
     }
   }
 
@@ -72,15 +75,20 @@ const AdminTeam = () => {
     if (!confirm('Are you sure you want to delete this team member?')) return
     try {
       await teamAPI.delete(id)
+      toast.success('✅ Team member deleted successfully')
       fetchTeam()
     } catch (error) {
       console.error('Error deleting team member:', error)
-      alert('Failed to delete team member')
+      toast.error('❌ Failed to delete team member')
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 pt-20">
+    <div className="min-h-screen pt-20 relative bg-[#0a0a0b] text-slate-100">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.08),_transparent_60%)]" />
+        <div className="absolute -top-32 -right-16 w-[420px] h-[420px] rounded-full blur-3xl opacity-25 bg-gradient-to-br from-brand-gold/40 to-brand-goldLight/20" />
+      </div>
       <div className="container mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-4">
@@ -95,7 +103,7 @@ const AdminTeam = () => {
                 <Users className="w-8 h-8" />
                 <span>Manage Team</span>
               </h1>
-              <p className="text-slate-600">Add, edit, or delete team members</p>
+              <p className="text-slate-300">Add, edit, or delete team members</p>
             </div>
           </div>
           <button
@@ -164,49 +172,49 @@ const AdminTeam = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="glass rounded-2xl p-8 w-full max-w-md max-h-[90vh] overflow-y-auto"
+              className="glass-dark rounded-2xl p-8 w-full max-w-md max-h-[90vh] overflow-y-auto border border-white/10"
             >
               <h2 className="text-2xl font-bold mb-6 gradient-text">
                 {editingMember ? 'Edit Team Member' : 'Add Team Member'}
               </h2>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Name</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Name</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Role</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Role</label>
                   <input
                     type="text"
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Bio</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Bio</label>
                   <textarea
                     value={formData.bio}
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60 resize-none"
                     rows={4}
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Image URL</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Image URL</label>
                   <input
                     type="url"
                     value={formData.imageUrl}
                     onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                     placeholder="https://example.com/image.jpg"
                     required
                   />
@@ -214,7 +222,7 @@ const AdminTeam = () => {
                 <div className="flex space-x-4">
                   <button
                     type="submit"
-                    className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-xl transition-all"
+                    className="flex-1 px-6 py-3 bg-gradient-to-r from-brand-gold to-brand-goldLight text-black rounded-xl font-semibold hover:shadow-premium transition-all"
                   >
                     {editingMember ? 'Update' : 'Create'}
                   </button>
@@ -224,7 +232,7 @@ const AdminTeam = () => {
                       setShowModal(false)
                       setEditingMember(null)
                     }}
-                    className="flex-1 px-6 py-3 glass rounded-xl font-semibold hover:shadow-xl transition-all"
+                    className="flex-1 px-6 py-3 glass-dark rounded-xl font-semibold border border-white/10 hover:shadow-premium transition-all"
                   >
                     Cancel
                   </button>
@@ -239,4 +247,5 @@ const AdminTeam = () => {
 }
 
 export default AdminTeam
+
 

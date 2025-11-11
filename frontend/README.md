@@ -32,3 +32,4 @@ npm run build
 - TypeScript for type safety
 - Tailwind CSS for styling
 
+

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Plus, Edit, Trash2, ArrowLeft, Settings } from 'lucide-react'
 import { servicesAPI } from '../../utils/api'
+import toast from 'react-hot-toast'
 
 interface Service {
   _id: string
@@ -38,8 +39,10 @@ const AdminServices = () => {
     try {
       if (editingService) {
         await servicesAPI.update(editingService._id, formData)
+        toast.success('✅ Service updated successfully')
       } else {
         await servicesAPI.create(formData)
+        toast.success('✅ Service added successfully')
       }
       setShowModal(false)
       setEditingService(null)
@@ -47,7 +50,7 @@ const AdminServices = () => {
       fetchServices()
     } catch (error) {
       console.error('Error saving service:', error)
-      alert('Failed to save service')
+      toast.error('❌ Failed to save service')
     }
   }
 
@@ -65,15 +68,20 @@ const AdminServices = () => {
     if (!confirm('Are you sure you want to delete this service?')) return
     try {
       await servicesAPI.delete(id)
+      toast.success('✅ Service deleted successfully')
       fetchServices()
     } catch (error) {
       console.error('Error deleting service:', error)
-      alert('Failed to delete service')
+      toast.error('❌ Failed to delete service')
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 pt-20">
+    <div className="min-h-screen pt-20 relative bg-[#0a0a0b] text-slate-100">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.08),_transparent_60%)]" />
+        <div className="absolute -top-32 -right-16 w-[420px] h-[420px] rounded-full blur-3xl opacity-25 bg-gradient-to-br from-brand-gold/40 to-brand-goldLight/20" />
+      </div>
       <div className="container mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-4">
@@ -88,7 +96,7 @@ const AdminServices = () => {
                 <Settings className="w-8 h-8" />
                 <span>Manage Services</span>
               </h1>
-              <p className="text-slate-600">Add, edit, or delete services</p>
+              <p className="text-slate-300">Add, edit, or delete services</p>
             </div>
           </div>
           <button
@@ -147,38 +155,38 @@ const AdminServices = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="glass rounded-2xl p-8 w-full max-w-md"
+              className="glass-dark rounded-2xl p-8 w-full max-w-md border border-white/10"
             >
               <h2 className="text-2xl font-bold mb-6 gradient-text">
                 {editingService ? 'Edit Service' : 'Add Service'}
               </h2>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Title</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Title</label>
                   <input
                     type="text"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Description</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Description</label>
                   <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60 resize-none"
                     rows={4}
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-700">Icon</label>
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Icon</label>
                   <select
                     value={formData.icon}
                     onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                   >
                     <option value="hammer">Hammer</option>
                     <option value="users">Users</option>
@@ -190,7 +198,7 @@ const AdminServices = () => {
                 <div className="flex space-x-4">
                   <button
                     type="submit"
-                    className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-xl transition-all"
+                    className="flex-1 px-6 py-3 bg-gradient-to-r from-brand-gold to-brand-goldLight text-black rounded-xl font-semibold hover:shadow-premium transition-all"
                   >
                     {editingService ? 'Update' : 'Create'}
                   </button>
@@ -200,7 +208,7 @@ const AdminServices = () => {
                       setShowModal(false)
                       setEditingService(null)
                     }}
-                    className="flex-1 px-6 py-3 glass rounded-xl font-semibold hover:shadow-xl transition-all"
+                    className="flex-1 px-6 py-3 glass-dark rounded-xl font-semibold border border-white/10 hover:shadow-premium transition-all"
                   >
                     Cancel
                   </button>
@@ -215,4 +223,5 @@ const AdminServices = () => {
 }
 
 export default AdminServices
+
 
