@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Plus, Edit, Trash2, ArrowLeft, FolderKanban } from 'lucide-react'
-import { projectsAPI } from '../../utils/api'
+import api, { projectsAPI } from '../../utils/api'
 import toast from 'react-hot-toast'
 
 interface Project {
@@ -21,8 +21,8 @@ const AdminProjects = () => {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    imagesInput: '',
     category: 'General',
+    imageFiles: [] as File[],
   })
 
   useEffect(() => {
@@ -43,10 +43,39 @@ const AdminProjects = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      const images = formData.imagesInput
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean)
+      let images: string[] = []
+
+      // If new files selected, upload them; else keep existing images on edit
+      if (formData.imageFiles && formData.imageFiles.length > 0) {
+        const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
+        const maxBytes = 5 * 1024 * 1024
+        const uploaded: string[] = []
+        for (const file of formData.imageFiles) {
+          if (!allowed.includes(file.type)) {
+            throw new Error('Invalid file type. Allowed: jpg, jpeg, png, webp')
+          }
+          if (file.size > maxBytes) {
+            throw new Error('File is too large. Maximum size is 5MB')
+          }
+          try {
+            const fd = new FormData()
+            fd.append('file', file)
+            const res = await api.post('/upload', fd, {
+              headers: { 'Content-Type': 'multipart/form-data' },
+            })
+            const url = (res.data?.url || res.data?.data?.url) as string | undefined
+            if (!url) throw new Error('Upload failed: missing URL')
+            uploaded.push(url)
+          } catch (err: any) {
+            const message = err?.response?.data?.message || err?.message || 'Upload failed'
+            console.error('Upload error:', message, err)
+            throw new Error(message)
+          }
+        }
+        images = uploaded
+      } else if (editingProject) {
+        images = editingProject.images || []
+      }
 
       if (editingProject) {
         await projectsAPI.update(editingProject._id, {
@@ -67,11 +96,12 @@ const AdminProjects = () => {
       }
       setShowModal(false)
       setEditingProject(null)
-      setFormData({ title: '', description: '', imagesInput: '', category: 'General' })
+      setFormData({ title: '', description: '', category: 'General', imageFiles: [] })
       fetchProjects()
-    } catch (error) {
-      console.error('Error saving project:', error)
-      toast.error('❌ Failed to save project')
+    } catch (error: any) {
+      const message = error?.response?.data?.message || error?.message || 'Unexpected error'
+      console.error('Error saving project:', message, error)
+      toast.error(`❌ ${message}`)
     }
   }
 
@@ -80,8 +110,8 @@ const AdminProjects = () => {
     setFormData({
       title: project.title,
       description: project.description,
-      imagesInput: project.images?.join(', ') || '',
       category: project.category,
+      imageFiles: [],
     })
     setShowModal(true)
   }
@@ -124,7 +154,7 @@ const AdminProjects = () => {
           <button
             onClick={() => {
               setEditingProject(null)
-              setFormData({ title: '', description: '', imagesInput: '', category: 'General' })
+              setFormData({ title: '', description: '', category: 'General', imageFiles: [] })
               setShowModal(true)
             }}
             className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300"
@@ -216,22 +246,24 @@ const AdminProjects = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-300">Image URLs (comma separated)</label>
-                  <textarea
-                    value={formData.imagesInput}
-                    onChange={(e) => setFormData({ ...formData, imagesInput: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60 resize-none"
-                    rows={3}
-                    placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg"
-                    required
+                  <label className="block text-sm font-semibold mb-2 text-slate-300">Project Images</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={(e) => setFormData({ ...formData, imageFiles: Array.from(e.target.files || []) })}
+                    className="w-full file:mr-4 file:rounded-lg file:border-0 file:bg-gradient-to-r file:from-brand-gold file:to-brand-goldLight file:text-black file:px-4 file:py-2 file:font-semibold rounded-xl bg-black/30 text-slate-100 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                   />
+                  {editingProject && editingProject.images?.length > 0 && (
+                    <p className="mt-2 text-xs text-slate-400">Existing images will be kept unless you upload new ones.</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-semibold mb-2 text-slate-300">Category</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
+                    className="w-full px-4 py-3 rounded-xl bg-black/40 text-slate-100 border border-brand-gold/20 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                   >
                     <option value="General">General</option>
                     <option value="Residential">Residential</option>

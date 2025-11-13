@@ -22,7 +22,6 @@ const AdminTeam = () => {
     name: '',
     role: '',
     bio: '',
-    imageUrl: '',
   })
 
   useEffect(() => {
@@ -52,7 +51,7 @@ const AdminTeam = () => {
       }
       setShowModal(false)
       setEditingMember(null)
-      setFormData({ name: '', role: '', bio: '', imageUrl: '' })
+      setFormData({ name: '', role: '', bio: '' })
       fetchTeam()
     } catch (error) {
       console.error('Error saving team member:', error)
@@ -66,7 +65,6 @@ const AdminTeam = () => {
       name: member.name,
       role: member.role,
       bio: member.bio,
-      imageUrl: member.imageUrl,
     })
     setShowModal(true)
   }
@@ -109,7 +107,7 @@ const AdminTeam = () => {
           <button
             onClick={() => {
               setEditingMember(null)
-              setFormData({ name: '', role: '', bio: '', imageUrl: '' })
+              setFormData({ name: '', role: '', bio: '' })
               setShowModal(true)
             }}
             className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300"
@@ -205,17 +203,6 @@ const AdminTeam = () => {
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60 resize-none"
                     rows={4}
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold mb-2 text-slate-300">Image URL</label>
-                  <input
-                    type="url"
-                    value={formData.imageUrl}
-                    onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
-                    placeholder="https://example.com/image.jpg"
                     required
                   />
                 </div>

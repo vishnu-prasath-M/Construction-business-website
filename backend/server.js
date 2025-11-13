@@ -3,12 +3,14 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import path from 'path';
 import authRoutes from './routes/auth.js';
 import serviceRoutes from './routes/services.js';
 import projectRoutes from './routes/projects.js';
 import teamRoutes from './routes/team.js';
 import inquiryRoutes from './routes/inquiries.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import uploadRoutes from './routes/upload.js';
 import User from './models/User.js';
 
 dotenv.config();
@@ -35,6 +37,10 @@ app.use('/api/services', serviceRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/team', teamRoutes);
 app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/upload', uploadRoutes);
+
+// Serve uploaded files statically
+app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 // Health check
 app.get('/api/health', (req, res) => {

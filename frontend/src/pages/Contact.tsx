@@ -47,10 +47,22 @@ const Contact = () => {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
 
   return (
-    <div className="pt-20">
+    <div className="pt-20 relative min-h-screen bg-[#0a0a0b] text-slate-100">
+      {/* Background aesthetics to match About page */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.08),_transparent_60%)]" />
+        <div
+          className="absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.7) 1px, transparent 1px)',
+            backgroundSize: '22px 22px',
+          }}
+        />
+        <div className="absolute -top-32 -right-16 w-[420px] h-[420px] rounded-full blur-3xl opacity-25 bg-gradient-to-br from-brand-gold/40 to-brand-goldLight/20" />
+      </div>
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-pink-600/20 blur-3xl"></div>
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -59,14 +71,14 @@ const Contact = () => {
             className="text-center max-w-3xl mx-auto"
           >
             <h1 className="text-5xl md:text-6xl font-bold mb-6 gradient-text">Contact Us</h1>
-            <p className="text-xl text-slate-600">
+            <p className="text-xl text-slate-300">
               Get in touch with us to discuss your construction project
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-20 container mx-auto px-4">
+      <section className="py-20 container mx-auto px-4 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <motion.div
@@ -74,7 +86,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="glass rounded-2xl p-8"
+            className="glass-dark rounded-2xl p-8 border border-white/10"
           >
             <h2 className="text-3xl font-bold mb-6 gradient-text">Send us a Message</h2>
 
@@ -100,14 +112,14 @@ const Contact = () => {
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-semibold mb-2 text-slate-700">
+                <label htmlFor="name" className="block text-sm font-semibold mb-2 text-slate-300">
                   Name
                 </label>
                 <input
                   {...register('name')}
                   type="text"
                   id="name"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                   placeholder="Your name"
                 />
                 {errors.name && (
@@ -116,14 +128,14 @@ const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold mb-2 text-slate-700">
+                <label htmlFor="email" className="block text-sm font-semibold mb-2 text-slate-300">
                   Email
                 </label>
                 <input
                   {...register('email')}
                   type="email"
                   id="email"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                   placeholder="your.email@example.com"
                 />
                 {errors.email && (
@@ -132,14 +144,14 @@ const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-semibold mb-2 text-slate-700">
+                <label htmlFor="phone" className="block text-sm font-semibold mb-2 text-slate-300">
                   Phone
                 </label>
                 <input
                   {...register('phone')}
                   type="tel"
                   id="phone"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60"
                   placeholder="+1 (555) 123-4567"
                 />
                 {errors.phone && (
@@ -148,14 +160,14 @@ const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-semibold mb-2 text-slate-700">
+                <label htmlFor="message" className="block text-sm font-semibold mb-2 text-slate-300">
                   Message
                 </label>
                 <textarea
                   {...register('message')}
                   id="message"
                   rows={5}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 text-slate-100 placeholder:text-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold/60 transition-all resize-none"
                   placeholder="Tell us about your project..."
                 />
                 {errors.message && (
@@ -166,7 +178,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                className="w-full px-6 py-4 bg-gradient-to-r from-brand-gold to-brand-goldLight text-black rounded-xl font-semibold hover:shadow-premium hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
               >
                 {isSubmitting ? (
                   <>
@@ -190,37 +202,37 @@ const Contact = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="glass rounded-2xl p-8"
+              className="glass-dark rounded-2xl p-8 border border-white/10"
             >
               <h2 className="text-3xl font-bold mb-6 gradient-text">Get in Touch</h2>
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-white" />
+                  <div className="w-12 h-12 bg-gradient-to-br from-brand-gold to-brand-goldLight rounded-xl flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-6 h-6 text-black" />
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Address</h3>
-                    <p className="text-slate-600">123 Construction St, Building City, BC 12345</p>
+                    <p className="text-slate-300">123 Construction St, Building City, BC 12345</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-white" />
+                  <div className="w-12 h-12 bg-gradient-to-br from-brand-gold to-brand-goldLight rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-6 h-6 text-black" />
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Phone</h3>
-                    <p className="text-slate-600">+1 (555) 123-4567</p>
+                    <p className="text-slate-300">+1 (555) 123-4567</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-white" />
+                  <div className="w-12 h-12 bg-gradient-to-br from-brand-gold to-brand-goldLight rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-6 h-6 text-black" />
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Email</h3>
-                    <p className="text-slate-600">info@bennuconstruction.com</p>
+                    <p className="text-slate-300">info@bennuconstruction.com</p>
                   </div>
                 </div>
 
@@ -246,7 +258,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="glass rounded-2xl overflow-hidden"
+              className="glass-dark rounded-2xl overflow-hidden border border-white/10"
             >
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1841333886687!2d-73.98823768459318!3d40.75889597932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
